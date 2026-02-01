@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>IGCSE Geography Revision</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f4f6f8;
+}
+
+/* MENU BUTTON */
+.menu-btn {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  font-size: 26px;
+  cursor: pointer;
+  z-index: 1001;
+  color: black;
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -270px;
+  width: 270px;
+  height: 100%;
+  background: #000;
+  color: white;
+  padding-top: 60px;
+  transition: 0.4s ease;
+  z-index: 1000;
+}
+
+.sidebar.open { left: 0; }
+
+.sidebar h4 {
+  padding: 10px 20px;
+  margin: 0;
+  color: #aaa;
+  font-size: 13px;
+  text-transform: uppercase;
+}
+
+.sidebar a {
+  display: block;
+  padding: 14px 20px;
+  color: white;
+  text-decoration: none;
+}
+
+.sidebar a:hover { background: #222; }
+
+.search-box {
+  width: 85%;
+  margin: 10px auto;
+  display: block;
+  padding: 8px;
+  border-radius: 6px;
+  border: none;
+}
+
+/* CONTENT */
+.content {
+  padding: 80px 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+/* COLLAPSIBLE CARDS */
+.vocab-card, .case-study {
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  margin-bottom: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.vocab-header, .case-header {
+  padding: 15px;
+  font-weight: bold;
+  color: #1e293b;
+}
+
+.vocab-content, .case-content {
+  padding: 0 15px 15px 15px;
+  color: #475569;
+  font-size: 14px;
+  display: none;
+}
+
+.vocab-card.active .vocab-content,
+.case-study.active .case-content {
+  display: block;
+}
+
+.vocab-card:hover, .case-study:hover {
+  transform: translateY(-3px);
+}
+
+.unit {
+  animation: fadeSlide 0.4s ease;
+}
+
+@keyframes fadeSlide {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+<div class="sidebar" id="sidebar">
+  <h4>Units</h4>
+  <a onclick="scrollToSection('population')">Population & Settlement</a>
+  <a onclick="scrollToSection('rivers')">Rivers & Coasts</a>
+
+  <h4>Case Studies</h4>
+  <a onclick="scrollToSection('japan')">Japan</a>
+  <a onclick="scrollToSection('singapore')">Singapore</a>
+  <a onclick="scrollToSection('ganges')">Ganges River</a>
+  <a onclick="scrollToSection('boscastle')">Boscastle Flood</a>
+
+  <h4>Tools</h4>
+  <input class="search-box" placeholder="Search vocabulary..." onkeyup="searchVocab(this.value)">
+</div>
+
+<div class="content">
+
+<h1>IGCSE Geography Vocabulary</h1>
+
+<!-- POPULATION -->
+<div id="population" class="unit">
+<h2>Population & Settlement (Alphabetical)</h2>
+
+<div class="vocab-card">
+  <div class="vocab-header">Birth Rate</div>
+  <div class="vocab-content">The number of live births per 1,000 people per year. A high birth rate increases population size and can indicate a young population. It affects dependency ratios and planning for schools and healthcare.</div>
+</div>
+
+<div class="vocab-card">
+  <div class="vocab-header">Death Rate</div>
+  <div class="vocab-content">The number of deaths per 1,000 people per year. High death rates may indicate poor healthcare or harsh living conditions. Low death rates with high birth rates can lead to population growth and social changes.</div>
+</div>
+
+<div class="vocab-card">
+  <div class="vocab-header">Dependency Ratio</div>
+  <div class="vocab-content">The ratio of young and elderly dependents to the working-age population. High dependency ratios indicate more people reliant on fewer workers, affecting economic growth, taxation, and social services.</div>
+</div>
+
+<div class="vocab-card">
+  <div class="vocab-header">Densely Populated</div>
+  <div class="vocab-content">Areas with a large number of people living per square kilometre. Often found in cities or fertile regions. Can lead to pressure on housing, transport, and resources.</div>
+</div>
+
+<div class="vocab-card">
+  <div class="vocab-header">Megacity</div>
+  <div class="vocab-content">A city with a population over 10 million. Megacities face challenges like congestion, pollution, housing shortages, and require advanced infrastructure and governance to function efficiently.</div>
+</div>
+
+<div class="vocab-card">
+  <div class="vocab-header">Migration</div>
+  <div class="vocab-content">Movement of people from one place to another for permanent or temporary residence. Migration affects population structure, culture, labor supply, urbanisation, and can be internal or international.</div>
+</div>
+
+<div class="vocab-card">
+  <div class="vocab-header">Natural Decrease</div>
+  <div class="vocab-content">Occurs when the death rate exceeds the birth rate, leading to a decline in population size. Can indicate ageing population or poor health conditions and may require immigration or policies to increase birth rate.</div>
+</div>
+
+<div class="vocab-card">
+  <div class="vocab-header">Natural Increase</div>
+  <div class="vocab-content">Occurs when the birth rate is higher than the death rate, resulting in population growth. Can lead to a young population and requires planning for education, healthcare, and future employment opportunities.</div>
+</div>
+
+<div class="vocab-card">
+  <div class="vocab-header">Population Density</div>
+  <div class="vocab-content">The average number of people living per square kilometre. High density may indicate urbanisation or fertile land, while low density may indicate deserts, mountains, or sparse resources.</div>
+</div>
+
+<div class="vocab-card">
+  <div class="vocab-header">Population Pyramid</div>
+  <div class="vocab-content">A graphical representation of a population's age and sex structure. Shows proportions of young, working-age, and elderly populations, and helps predict future population growth and economic pressures.</div>
+</div>
+
+<div class="vocab-card">
+  <div class="vocab-header">Rural–Urban Migration</div>
+  <div class="vocab-content">Movement of people from rural areas to urban areas. Often driven by job opportunities, education, or healthcare. Leads to urbanisation, changes in labour supply, and can create pressure on city infrastructure.</div>
+</div>
+
+<div class="vocab-card">
+  <div class="vocab-header">Settlement</div>
+  <div class="vocab-content">A place where people live and work. Can range from hamlets and villages to towns and cities. Settlements are influenced by resources, transport, and economic activities.</div>
+</div>
+
+<div class="vocab-card">
+  <div class="vocab-header">Sparsely Populated</div>
+  <div class="vocab-content">Areas with few people per square kilometre. Usually remote, mountainous, or arid areas. Sparse populations have limited services and infrastructure and may be vulnerable to economic challenges.</div>
+</div>
+
+<div class="vocab-card">
+  <div class="vocab-header">Urbanisation</div>
+  <div class="vocab-content">The process by which more of a country's population moves into urban areas. Leads to city growth, infrastructure challenges, changes in lifestyle, and social and environmental pressures.</div>
+</div>
+
+</div>
+
+<!-- RIVERS -->
+<div id="rivers" class="unit">
+<h2>Rivers & Coasts (Alphabetical)</h2>
+
+<div class="vocab-card"><div class="vocab-header">Abrasion</div><div class="vocab-content">Erosion caused when rocks and sediment carried by a river scrape against the river bed and banks, gradually wearing them away. Common in fast-flowing rivers with heavy sediment loads.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Attrition</div><div class="vocab-content">Rocks and boulders carried by a river collide and break into smaller, smoother pieces. Over time, this process reduces the size of sediment particles downstream.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Confluence</div><div class="vocab-content">The point where two or more rivers meet. Confluences can influence river flow, flooding potential, sediment distribution, and the development of towns and infrastructure near these points.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Delta</div><div class="vocab-content">Landform at the mouth of a river formed by deposition of sediment carried by the river as the flow velocity decreases upon entering a sea or lake. Often fertile and densely populated.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Deposition</div><div class="vocab-content">The process by which a river drops the sediment it is carrying due to decreased velocity or energy. Creates landforms such as floodplains, levees, deltas, and river banks.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Distributary</div><div class="vocab-content">A channel that branches off from the main river and flows away, usually in the lower course or delta. Distributaries distribute water and sediment across the delta area.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Drainage Basin</div><div class="vocab-content">The area of land drained by a river and its tributaries. It collects rainfall, runoff, and groundwater, channeling water towards the river and ultimately the sea.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Erosion</div><div class="vocab-content">The process by which rivers wear away their beds and banks, removing rock and soil. Types include hydraulic action, abrasion, and attrition. Key in shaping river valleys and landscapes.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Floodplain</div><div class="vocab-content">Flat land on either side of a river that is prone to flooding. Floodplains are formed by deposition during floods and often have fertile soil used for agriculture.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Hydraulic Action</div><div class="vocab-content">Erosion caused by the sheer force of water hitting river banks or beds, dislodging material. Most effective during high-energy flows, like during floods or steep river gradients.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Interlocking Spurs</div><div class="vocab-content">Alternating ridges that protrude into a river valley in the upper course. Rivers wind around them, creating characteristic interlocking patterns, often seen in youthful rivers.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Long Profile</div><div class="vocab-content">The cross-sectional gradient of a river from its source to its mouth. Shows how gradient decreases downstream, influencing erosion, transportation, and deposition processes.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Meander</div><div class="vocab-content">A pronounced bend in the middle or lower course of a river caused by lateral erosion and deposition. Meanders migrate downstream over time.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Mouth</div><div class="vocab-content">The point where a river enters a larger body of water such as a sea, lake, or ocean. Often forms deltas or estuaries depending on sediment load and tidal conditions.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Oxbow Lake</div><div class="vocab-content">A crescent-shaped lake formed when a meander is cut off from the main river. Occurs due to erosion on outer bends and deposition on inner bends of meanders.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Saltation</div><div class="vocab-content">The process where small pebbles or stones are bounced along the river bed by flowing water. Saltation transports sediment downstream and contributes to river shaping.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Solution</div><div class="vocab-content">Process by which minerals are dissolved in water and carried in solution. It is important for transporting soluble materials like salts downstream.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Suspension</div><div class="vocab-content">Fine particles of silt and clay that are carried along within the water column without settling. Suspension gives rivers a muddy appearance.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Traction</div><div class="vocab-content">The rolling of large boulders and rocks along the river bed due to water flow. Usually occurs in upper courses of rivers with high energy and steep gradients.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Tributary</div><div class="vocab-content">A smaller river or stream that flows into a larger river. Tributaries increase the volume and catchment area of the main river.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">V-shaped Valley</div><div class="vocab-content">A steep-sided valley formed by vertical erosion in the upper course of a river. Characterised by narrow floors and sloping sides.</div></div>
+
+<div class="vocab-card"><div class="vocab-header">Watershed</div><div class="vocab-content">A boundary separating one drainage basin from another. Determines the direction of water flow and is important for water management and flood prevention.</div></div>
